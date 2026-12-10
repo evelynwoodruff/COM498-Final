@@ -40,7 +40,7 @@ public final class ConsoleApp
                 printMenu();
                 switch (readMenuChoice())
                 {
-                    case OPTION_PLAY:
+                    case OPTION_PlAY:
                         playMatch();
                         break;
                     case OPTION_LEADERBOARD:
@@ -88,7 +88,7 @@ public final class ConsoleApp
             try
             {
                 int choice = Integer.parseInt(line);
-                if (choice >= OPTION_PLAY && choice <= OPTION_EXIT)
+                if (choice >= OPTION_PlAY && choice <= OPTION_EXIT)
                 {
                     return choice;
                 }
@@ -99,7 +99,7 @@ public final class ConsoleApp
                 // fall through to message in next line
             }
 
-            out.println("Please enter a number between " + OPTION_PLAY + " and " + OPTION_EXIT + ".");
+            out.println("Please enter a number between " + OPTION_PlAY + " and " + OPTION_EXIT + ".");
         }
     }
 
