@@ -17,6 +17,7 @@ public final class ConsoleGuessStrategy implements GuessStrategy
         this.out = out;
     }
 
+    // Shows what the opponent drew, then keeps asking until the input is a whole from 1 to the cards left
     @Override
     public int chooseGuess(String playerName, int target, int cardsAvailable, int opponentGuess)
     {
@@ -38,6 +39,7 @@ public final class ConsoleGuessStrategy implements GuessStrategy
         }
     }
 
+    // Turns text into an int, returning 0 if it isn't a number
     private static int parseWholeNumber(String text)
     {
         try

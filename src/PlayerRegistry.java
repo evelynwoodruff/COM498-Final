@@ -1,12 +1,15 @@
+// Stores all player records
 public final class PlayerRegistry
 {
     private final DynamicArray<PlayerRecord> records = new DynamicArray<>();
 
+    // Returns the player count
     public int size()
     {
         return records.size();
     }
 
+    // Performs a case-insensitive linear search and returns null if there's no match
     public PlayerRecord find(String name)
     {
         if (name == null)
@@ -26,6 +29,7 @@ public final class PlayerRegistry
         return null;
     }
 
+    // Returns the existing record or adds a new one
     public PlayerRecord getOrCreate(String name)
     {
         PlayerRecord existing = find(name);
@@ -39,6 +43,7 @@ public final class PlayerRegistry
         return created;
     }
 
+    // Adds a finished match to both players' histories, and rejects the same player twice
     public void recordMatch(String nameA, int scoreA, String nameB, int scoreB)
     {
         if (nameA == null || nameB == null || nameA.trim().equalsIgnoreCase(nameB.trim()))
@@ -52,6 +57,7 @@ public final class PlayerRegistry
         b.addMatch(new MatchRecord(a.getName(), scoreB, scoreA));
     }
 
+    // Copies the records and sorts the copy with insertion sort, so the registry order is unchanged
     public PlayerRecord[] getLeaderboard()
     {
         int n = records.size();
@@ -75,6 +81,7 @@ public final class PlayerRegistry
         return ranked;
     }
 
+    // Ranking rule: more wins, then fewer matches played, then name
     static boolean ranksAbove(PlayerRecord x, PlayerRecord y)
     {
         if (x.getWins() != y.getWins())

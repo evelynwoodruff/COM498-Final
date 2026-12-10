@@ -5,6 +5,7 @@ public final class DemoData
         // static utility
     }
 
+    // Records six made-up matches among 3 placeholder bots
     public static void seed(PlayerRegistry registry)
     {
         // Lower score wins each match

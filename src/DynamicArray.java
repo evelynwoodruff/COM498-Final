@@ -4,6 +4,7 @@ public final class DynamicArray<T>
     private Object[] items = new Object[INITIAL_CAPACITY];
     private int size = 0;
 
+    // Doubles the array when its full and rejects null
     public void add (T item)
     {
         if (item == null)
@@ -21,6 +22,7 @@ public final class DynamicArray<T>
         items[size++] = item;
     }
 
+    // Reads an item and checks for bounds
     @SuppressWarnings("unchecked")
     public T get(int index)
     {
@@ -32,6 +34,7 @@ public final class DynamicArray<T>
         return (T) items[index];
     }
 
+    // Returns the item count
     public int size()
     {
         return size;

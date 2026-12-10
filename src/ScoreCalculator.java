@@ -5,6 +5,7 @@ public final class ScoreCalculator
         // Static utility class
     }
 
+    // Under the target scores the gap, over scores the gap times the multiplier, and an exact hit scores the bonus
     public static int score (int total, int target, RuleConfig config)
     {
         if (total == target)

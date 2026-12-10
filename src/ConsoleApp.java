@@ -16,6 +16,7 @@ public final class ConsoleApp
     private final PlayerRegistry registry;
     private final Random random;
 
+    // Stores the input, output, config, registry, and random source
     public ConsoleApp(Scanner in, PrintStream out, RuleConfig config, PlayerRegistry registry, Random random)
     {
         if (in == null || out == null || config == null || registry == null || random == null)
@@ -30,6 +31,7 @@ public final class ConsoleApp
         this.random = random;
     }
 
+    // Loops: show the menu, read a choice, act on it. Exits cleanly if input ends
     public void run()
     {
         try
@@ -68,6 +70,7 @@ public final class ConsoleApp
     }
 
     // Menu
+    // printMenu and readManuChoices show the options and validate the choice
     private void printMenu()
     {
         out.println();
@@ -103,7 +106,7 @@ public final class ConsoleApp
         }
     }
 
-    // Play a match
+    // Sets up the players, runs the rounds, prints results and saves the match to the registry
     private void playMatch()
     {
         out.println();
@@ -115,7 +118,7 @@ public final class ConsoleApp
         Player p2 = new Player(name2, new ConsoleGuessStrategy(in, out));
 
         Match match  = new Match(config, new Deck(random), random, p1, p2);
-        match.setRoundListener(this::showOutcome);   // called mif-round with the first player's result
+        match.setRoundListener(this::showOutcome);   // called mid-round with the first player's result
 
         while (!match.isFinished())
         {
@@ -163,6 +166,7 @@ public final class ConsoleApp
         out.println("Result saved to the leaderboard.");
     }
 
+    // Validates the name and greets a returning player
     private String readPlayerName(String label, String otherName)
     {
         while (true)
@@ -194,6 +198,7 @@ public final class ConsoleApp
         }
     }
 
+    // Prints a hand, the Ace optimization if it happened, and the score
     private void showOutcome(Player player, Hand hand, int total, int score, int target)
     {
         out.println(player.getName() + " drew: " + hand);
@@ -223,7 +228,7 @@ public final class ConsoleApp
         out.println("  Score: " + score + " (" + description + ")");
     }
 
-    // Leaderboard
+    // Prints the ranked table
     private void showLeaderboard()
     {
         PlayerRecord[] ranked = registry.getLeaderboard();
@@ -246,6 +251,7 @@ public final class ConsoleApp
         }
     }
 
+    // Looks a player up and lists their matches
     private void searchHistory()
     {
         out.println();

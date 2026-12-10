@@ -6,6 +6,7 @@ public final class PlayerRecord
     private int losses = 0;
     private int draws = 0;
 
+    // A player's career history
     public PlayerRecord(String name)
     {
         if (name == null || name.trim().isEmpty())
@@ -16,6 +17,7 @@ public final class PlayerRecord
         this.name = name.trim();
     }
 
+    // Stores a match and updates the win, loss, or draw count
     public void addMatch(MatchRecord match)
     {
         if (match == null)
@@ -38,31 +40,37 @@ public final class PlayerRecord
         }
     }
 
+    // Accessor method
     public String getName()
     {
         return name;
     }
 
+    // Accessor method
     public int getWins()
     {
         return wins;
     }
 
+    // Accessor method
     public int getLosses()
     {
         return losses;
     }
 
+    // Accessor method
     public int getDraws()
     {
         return draws;
     }
 
+    // History length
     public int getMatchesPlayed()
     {
         return history.size();
     }
 
+    // Returns a particular match
     public MatchRecord getMatch(int index)
     {
         return history.get(index);

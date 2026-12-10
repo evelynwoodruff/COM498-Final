@@ -3,6 +3,7 @@ public final class Round
     private final RuleConfig config;
     private final Deck deck;
 
+    // Takes the config and deck
     public Round(RuleConfig config, Deck deck)
     {
         if (config == null || deck == null)
@@ -14,12 +15,14 @@ public final class Round
         this.deck = deck;
     }
 
+    // Play method without a listener
     public RoundResult play(Player first, Player second, int target)
     {
         return play(first, second, target, null);
     }
 
 
+    // Restocks the deck, then each player guesses, draws, gets thir best total and is scored. The listener fires between two players
     // @param listener
     public RoundResult play(Player first, Player second, int target, RoundListener listener)
     {
@@ -48,6 +51,7 @@ public final class Round
                 firstScore, secondScore);
     }
 
+    // Checks that the guess is legal, then draws that many cards
     private Hand drawHand(int guess)
     {
         if (guess < 1 || guess > deck.remaining())

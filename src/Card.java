@@ -17,6 +17,7 @@ public class Card
         }
     }
 
+    // Stores a label and a value
     public enum Rank
     {
         TWO("2", 2), THREE("3", 3), FOUR("4", 4), FIVE("5", 5), SIX("6", 6),
@@ -58,21 +59,25 @@ public class Card
         this.suit = suit;
     }
 
+    // Simple accessor
     public Rank getRank()
     {
         return rank;
     }
 
+    // Simple accessor
     public int getValue()
     {
         return rank.getValue(); // Face value, with Ace counted as 11
     }
 
+    // Says whether a card is an Ace
     public boolean isAce()
     {
         return rank == Rank.ACE;
     }
 
+    // Gives text of the card
     @Override
     public String toString()
     {

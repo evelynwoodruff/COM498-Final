@@ -1,9 +1,11 @@
+// The cards drawn in one round
 public final class Hand
 {
     private static final int INITIAL_CAPACITY = 8;
     private Card[] cards = new Card[INITIAL_CAPACITY];
     private int size = 0;
 
+    // Appends a card, doubling the array when it's full
     public void add (Card card)
     {
         if (card == null)
@@ -21,11 +23,13 @@ public final class Hand
         cards[size++] = card;
     }
 
+    // Reads the hand
     public int size()
     {
         return size;
     }
 
+    // Reads the hand and checks bounds
     public Card get(int index)
     {
         if (index < 0 || index >= size)
@@ -36,6 +40,7 @@ public final class Hand
         return cards[index];
     }
 
+    // Counts the aces
     public int countAces()
     {
         int aces = 0;
@@ -50,6 +55,7 @@ public final class Hand
         return aces;
     }
 
+    // Totals the hand with every Ace as 11
     public int totalAcesHigh()
     {
         int total = 0;
@@ -62,6 +68,7 @@ public final class Hand
         return total;
     }
 
+    // Tries every mix of 11s and 1s and keeps the total closest to the target, preferring the lower total on a tie
     public int bestTotal(int target)
     {
         int aces = countAces();
@@ -84,6 +91,7 @@ public final class Hand
         return bestTotal;
     }
 
+    // Prints the cards separated by spaces
     @Override
     public String toString()
     {

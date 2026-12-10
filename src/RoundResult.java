@@ -12,6 +12,7 @@ public final class RoundResult
     public final int firstScore;
     public final int secondScore;
 
+    // An immutable record of one round: both hands, totals, and scoers
     public RoundResult(int target, Player first, Player second,
                        int firstGuess, int secondGuess,
                        Hand firstHand, Hand secondHand,
@@ -30,6 +31,7 @@ public final class RoundResult
         this.secondScore = secondScore;
     }
 
+    // Returns the lower-scoring player, or null on a tie
     public Player winner()
     {
         if (firstScore < secondScore)
@@ -45,6 +47,7 @@ public final class RoundResult
         return null; // Returns null for a tie
     }
 
+    // bothUndershot and bothOvershot drive the target change. A perfect hit counts as neither
     public boolean bothUndershot()
     {
         return firstTotal < target && secondTotal < target;

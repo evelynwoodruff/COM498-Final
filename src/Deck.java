@@ -8,11 +8,13 @@ public final class Deck
     private final Random random;
     private int nextIndex; // Position of the next card to deal
 
+    // Builds all 52 cards and shuffles
     public Deck()
     {
         this(new Random());
     }
 
+   // Builds all 52 cards and shuffles, using a seeded Random for tests
     public Deck(Random random)
     {
         if (random == null)
@@ -33,7 +35,8 @@ public final class Deck
         restockAndShuffle();
     }
 
-    public void restockAndShuffle() // Returns all 52 cards to the deck and shuffles. Calls at the start of each round
+    // Shuffles the full array using Fisher-Yates and resets the dealing position. It is called each round
+    public void restockAndShuffle()
     {
         for (int i = DECK_SIZE - 1; i > 0; i--)
         {
@@ -46,6 +49,7 @@ public final class Deck
         nextIndex = 0;
     }
 
+    // Returns the next card and moves the pointer, and throws if the deck is empty
     public Card draw()
     {
         if (nextIndex >= DECK_SIZE)
@@ -56,6 +60,7 @@ public final class Deck
         return cards[nextIndex++];
     }
 
+    // Says how many cards are left
     public int remaining()
     {
         return DECK_SIZE - nextIndex;

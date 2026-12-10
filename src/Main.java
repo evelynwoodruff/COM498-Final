@@ -1,3 +1,5 @@
+// Evelyn Woodruff
+// B01080814
 // Payload Pursuit - COM498 Coursework 2
 // Assigned variant: B (4 rounds, initial target 42, overshoot x2, perfect hit -6,
 // target shifts +5 / -5, simulation first guess 3-7, second player offset +1)
@@ -7,6 +9,7 @@ import java.util.Scanner;
 
 public class Main
 {
+    // Creates the registry, adds the demo data, and starts ConsoleApp
     public static void main(String[] args)
     {
         PlayerRegistry registry = new PlayerRegistry();

@@ -8,6 +8,7 @@ public final class ScriptedGuessStrategy implements GuessStrategy
         this.guesses = guesses;
     }
 
+    // returns a preset list of guesses in order
     @Override
     public int chooseGuess(String playerName, int target, int cardsAvailable, int opponentGuess)
     {

@@ -13,6 +13,7 @@ public final class RuleConfig
     public final int simFirstMaxCards;
     public final int simSecondOffset;
 
+    // Holds every variant number in one place
     private RuleConfig (char variant, int rounds, int initialTarget, int overshootMultiplier, int perfectHitBonus, int undershootShift, int overshootShift, int simFirstMinCards, int simFirstMaxCards, int simSecondOffset)
     {
         this.variant = variant;
@@ -27,11 +28,13 @@ public final class RuleConfig
         this.simSecondOffset = simSecondOffset;
     }
 
+    // Returns the config for your variant
     public static RuleConfig assigned()
     {
         return forVariant(ASSIGNED_VARIANT);
     }
 
+    // Builds the config for A, B, C, or D, and throws on anything else
     public static RuleConfig forVariant(char variant)
     {
         switch (Character.toUpperCase(variant))
@@ -47,6 +50,7 @@ public final class RuleConfig
         }
     }
 
+    // Gives a one-line summary
     @Override
     public String toString()
     {

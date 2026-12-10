@@ -11,6 +11,7 @@ public final class Match
     private int roundsPlayed = 0;
     private RoundListener listener;
 
+    // Validates the players, resets their scores, sets the starting target, and picks the first player at random
     public Match(RuleConfig config, Deck deck, Random random, Player a, Player b)
     {
         if (config == null || deck == null || random == null || a == null || b == null)
@@ -34,31 +35,37 @@ public final class Match
         b.resetScore();
     }
 
+    // Passes the listener through Round
     public void setRoundListener(RoundListener listener)
     {
         this.listener = listener;
     }
 
+    // State query
     public boolean isFinished()
     {
         return roundsPlayed >= config.rounds;
     }
 
+    // State query
     public int getTarget()
     {
         return target;
     }
 
+    // State query
     public int getRoundsPlayed()
     {
         return roundsPlayed;
     }
 
+    // State query
     public int getTotalRounds()
     {
         return config.rounds;
     }
 
+    // getNextFirstPlayer and getNextSecondPlayer say who plays first and second next
     public Player getNextFirstPlayer()
     {
         return players[firstIndex];
@@ -69,6 +76,7 @@ public final class Match
         return players[1 - firstIndex];
     }
 
+    // Plays a round, adds the scores, applies the target change and swaps who goes first
     public RoundResult playNextRound()
     {
         if (isFinished())
@@ -89,6 +97,7 @@ public final class Match
         return result;
     }
 
+    // Applies +5 if both undershot, -5 if both overshoot, otherwise no change
     private int nextTarget(RoundResult result)
     {
         if (result.bothUndershot())
@@ -104,6 +113,7 @@ public final class Match
         return target;
     }
 
+    // Returns a stores round result
     public RoundResult getResult(int roundIndex)
     {
         if (roundIndex < 0 || roundIndex >= roundsPlayed)
@@ -114,6 +124,7 @@ public final class Match
         return results[roundIndex];
     }
 
+    // Valid only once the match is finished
     public Player getWinner()
     {
         if (!isFinished())
@@ -124,12 +135,14 @@ public final class Match
         return lowestScore(players[0], players[1]);
     }
 
+    // Valid only once the match is finished
     public boolean isDraw()
     {
         return getWinner() == null;
     }
 
     // Tie rule
+    // Picks the lower total and returns null on a tie.
     static Player lowestScore(Player a, Player b)
     {
         if (a.getTotalScore() < b.getTotalScore())
