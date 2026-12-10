@@ -39,12 +39,10 @@ public final class RuleConfig
     {
         switch (Character.toUpperCase(variant))
         {
-            case 'A':
-                return new RuleConfig('A', 5, 100, 2, 50, 10, 20, 1, 3, 5);
-            case 'B':
-                return new RuleConfig('B', 6, 120, 3, 60, 15, 25, 2, 4, 10);
-            case 'C':
-                return new RuleConfig('C', 7, 140, 4, 70, 20, 30, 3, 5, 15);
+            case 'A': return new RuleConfig('A', 5, 38, 3, -4, 4, -4, 2, 6, 1);
+            case 'B': return new RuleConfig('B', 4, 42, 2, -6, 5, -5, 3, 7, 1);
+            case 'C': return new RuleConfig('C', 5, 36, 2, -4, 4, -4, 2, 6, 2);
+            case 'D': return new RuleConfig('D', 5, 40, 3, -5, 5, -5, 3, 7, 1);
             default:
                 throw new IllegalArgumentException("Unknown variant: " + variant);
         }

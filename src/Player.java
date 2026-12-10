@@ -17,7 +17,7 @@ public final class Player
             throw new IllegalArgumentException("Strategy must not be nnull");
         }
 
-        this.name = name;
+        this.name = name.trim();
         this.strategy = strategy;
     }
 
