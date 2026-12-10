@@ -56,20 +56,22 @@ public final class PlayerRegistry
     {
         int n = records.size();
         PlayerRecord[] ranked = new PlayerRecord[n];
-
         for (int i = 0; i < n; i++)
         {
-            PlayerRecord current = ranked[i];
-            int j = i-1;
+            ranked[i] = records.get(i);
+        }
 
+        for (int i = 1; i < n; i++)
+        {
+            PlayerRecord current = ranked[i];
+            int j = i - 1;
             while (j >= 0 && ranksAbove(current, ranked[j]))
             {
                 ranked[j + 1] = ranked[j];
+                j--;
             }
-
             ranked[j + 1] = current;
         }
-
         return ranked;
     }
 
